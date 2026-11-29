@@ -41,6 +41,11 @@ Roost uses one-week delivery sprints, but execution continues across Sprint boun
   - database-backed health passed
   - home/search/login/register smoke checks passed at `http://192.168.0.155:8031`
 
+### Reservation reliability
+
+- [x] Conditional reservation updates and unit regression tests — PR #74
+- [ ] PostgreSQL concurrent-decision integration test — CI verification pending
+
 ### Account security hardening
 
 - [x] Add server-side login brute-force protection
