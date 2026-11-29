@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { applyReservationTransition } from "@/lib/reservation-transition";
 import { requireUser } from "@/lib/auth";
 import { calculateNights, parseDateInput, todayUtc } from "@/lib/pricing";
 import { notifyReservationUser } from "@/lib/reservation-notifications";
@@ -192,34 +193,16 @@ export async function cancelTrip(formData) {
   const where = guestCancellationWhere({ tripId, userId: user.id });
   if (!where) return;
 
-  const cancelledTrip = await prisma.$transaction(async (tx) => {
-    const trip = await tx.trip.findFirst({
-      where,
-      select: {
+  const cancelledTrip = await prisma.$transaction((tx) => applyReservationTransition(tx, {
+    where,
+    actorId: user.id,
+    status: "CANCELLED",
+    select: {
         id: true,
         status: true,
         listing: { select: { ownerId: true } },
       },
-    });
-
-    if (!trip) return null;
-
-    await tx.trip.update({
-      where: { id: trip.id },
-      data: { status: "CANCELLED" },
-    });
-
-    await tx.reservationEvent.create({
-      data: {
-        tripId: trip.id,
-        actorId: user.id,
-        fromStatus: trip.status,
-        toStatus: "CANCELLED",
-      },
-    });
-
-    return trip;
-  });
+  }));
 
   if (cancelledTrip?.listing.ownerId) {
     await notifyReservationUser({
