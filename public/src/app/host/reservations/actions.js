@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { applyReservationTransition } from "@/lib/reservation-transition";
 import { requireUser } from "@/lib/auth";
 import { notifyReservationUser } from "@/lib/reservation-notifications";
 import { hostedReservationTransitionWhere } from "@/lib/reservation-lifecycle";
@@ -16,30 +17,12 @@ async function updateHostedReservation(tripId, status) {
   });
   if (!where) return;
 
-  const updatedTrip = await prisma.$transaction(async (tx) => {
-    const trip = await tx.trip.findFirst({
-      where,
-      select: { id: true, status: true, userId: true },
-    });
-
-    if (!trip) return null;
-
-    await tx.trip.update({
-      where: { id: trip.id },
-      data: { status },
-    });
-
-    await tx.reservationEvent.create({
-      data: {
-        tripId: trip.id,
-        actorId: host.id,
-        fromStatus: trip.status,
-        toStatus: status,
-      },
-    });
-
-    return trip;
-  });
+  const updatedTrip = await prisma.$transaction((tx) => applyReservationTransition(tx, {
+    where,
+    actorId: host.id,
+    status: status,
+    select: { id: true, status: true, userId: true },
+  }));
 
   if (updatedTrip) {
     const confirmed = status === "CONFIRMED";
@@ -84,30 +67,12 @@ export async function cancelHostedReservation(formData) {
   });
   if (!where) return;
 
-  const cancelledTrip = await prisma.$transaction(async (tx) => {
-    const trip = await tx.trip.findFirst({
-      where,
-      select: { id: true, status: true, userId: true },
-    });
-
-    if (!trip) return null;
-
-    await tx.trip.update({
-      where: { id: trip.id },
-      data: { status: "CANCELLED" },
-    });
-
-    await tx.reservationEvent.create({
-      data: {
-        tripId: trip.id,
-        actorId: host.id,
-        fromStatus: trip.status,
-        toStatus: "CANCELLED",
-      },
-    });
-
-    return trip;
-  });
+  const cancelledTrip = await prisma.$transaction((tx) => applyReservationTransition(tx, {
+    where,
+    actorId: host.id,
+    status: "CANCELLED",
+    select: { id: true, status: true, userId: true },
+  }));
 
   if (cancelledTrip) {
     await notifyReservationUser({
