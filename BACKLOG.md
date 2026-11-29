@@ -61,8 +61,8 @@ This is Roost's root backlog and source of truth for delivery priority. Detailed
 
 ## Current reliability work
 
-- Reservation transition concurrency guard and regression tests — in review.
-- Follow up with PostgreSQL integration tests for simultaneous reservation decisions.
+- Reservation transition concurrency guard and regression tests — merged #74.
+- PostgreSQL integration test for simultaneous host decisions — implemented, CI verification pending.
 
 ## Prioritization rules
 
