@@ -59,6 +59,11 @@ This is Roost's root backlog and source of truth for delivery priority. Detailed
 - Production Docker image CI smoke validation — complete.
 - LAN pilot smoke validation at `http://192.168.0.155:8031` — complete.
 
+## Current reliability work
+
+- Reservation transition concurrency guard and regression tests — in review.
+- Follow up with PostgreSQL integration tests for simultaneous reservation decisions.
+
 ## Prioritization rules
 
 - Broken builds, failed CI, migration failures, security regressions, and unusable test deployments outrank feature work.
