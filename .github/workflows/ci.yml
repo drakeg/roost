@@ -63,7 +63,7 @@ jobs:
         working-directory: public
         env:
           ROOST_INTEGRATION_DATABASE_URL: postgresql://roost:roost@localhost:5432/roost_integration?schema=public
-        run: node --experimental-transform-types --experimental-specifier-resolution=node --test tests/integration/*.test.mjs
+        run: node --experimental-transform-types --test tests/integration/*.test.mjs
       - name: Build
         working-directory: public
         run: yarn build
