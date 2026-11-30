@@ -51,6 +51,19 @@ jobs:
       - name: Test application
         working-directory: public
         run: yarn test
+      - name: Prepare isolated integration database
+        run: |
+          docker exec ${{ job.services.postgres.id }} createdb -U roost roost_integration
+      - name: Migrate integration database
+        working-directory: public
+        env:
+          DATABASE_URL: postgresql://roost:roost@localhost:5432/roost_integration?schema=public
+        run: yarn db:deploy
+      - name: Test PostgreSQL reservation concurrency
+        working-directory: public
+        env:
+          ROOST_INTEGRATION_DATABASE_URL: postgresql://roost:roost@localhost:5432/roost_integration?schema=public
+        run: node --experimental-transform-types --test tests/integration/*.test.mjs
       - name: Build
         working-directory: public
         run: yarn build
