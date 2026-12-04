@@ -14,3 +14,5 @@ These instructions apply to Roost and complement the shared guidance in [drakeg/
 10. Prioritize customer value for independent hosts and small property managers: reduce manual work, reservation errors, coordination time, and operating friction. Treat pricing, demand, and willingness-to-pay as hypotheses until validated.
 11. Keep this repository independent. Do not couple authentication, databases, services, or deployment state to other Mad Mallard applications unless explicitly requested.
 12. When a build, CI job, test, migration, or deployment fails, treat the failure as high priority: diagnose it, fix it, rerun validation, and document any follow-up work.
+
+13. Treat customer-controlled white-label branding as a commercial acceptance requirement. Use one installation-wide brand configuration for public, authenticated, admin, email, metadata and export surfaces. Preserve upstream licensing and attribution; assess integration branding rights before adopting components. Do not claim complete white-label support until end-to-end checks pass.
