@@ -59,6 +59,11 @@ This is Roost's root backlog and source of truth for delivery priority. Detailed
 - Production Docker image CI smoke validation — complete.
 - LAN pilot smoke validation at `http://192.168.0.155:8031` — complete.
 
+## White-label implementation
+
+- Installation-wide database-backed business name, tagline and primary color, admin editor and shared shell — implemented; CI pending.
+- Next: logo/favicon uploads, remaining page copy, email branding, reporting and alternate-brand end-to-end tests.
+
 ## Current reliability work
 
 - Reservation transition concurrency guard and regression tests — merged #74.
