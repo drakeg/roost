@@ -57,6 +57,11 @@ Roost uses one-week delivery sprints, but execution continues across Sprint boun
   - cap accounts at 10 active sessions
   - evict oldest sessions first
 
+### White-label foundation
+
+- [ ] Persistent business name, tagline and primary color; admin editor, shared navigation and metadata — implementation in review.
+- [ ] Logo and favicon assets, full page/email branding, alternate-brand smoke checks.
+
 ### Ready next
 
 - [ ] Expand automated coverage for listing uploads and remaining host/admin workflows
