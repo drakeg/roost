@@ -253,3 +253,11 @@ model AdminAuditEvent {
   @@index([actorId, createdAt])
   @@index([targetType, targetId, createdAt])
 }
+
+model BrandSettings {
+  id String @id
+  name String
+  tagline String
+  primary String
+  updatedAt DateTime @updatedAt
+}
