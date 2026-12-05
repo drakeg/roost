@@ -1,23 +1,27 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { logout } from "@/app/auth/actions";
+import { getBrand } from "@/lib/branding";
+import { brandForeground } from "@/lib/branding-rules";
 import "./globals.css";
 
-export const metadata = {
-  title: "Roost",
-  description: "Find memorable places to stay.",
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata() {
+  const brand = await getBrand();
+  return { title: brand.name, description: brand.tagline };
+}
 
 export default async function RootLayout({ children }) {
-  const user = await getCurrentUser();
+  const [user, brand] = await Promise.all([getCurrentUser(), getBrand()]);
 
   return (
     <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+      <body style={{ "--brand-primary": brand.primary, "--brand-foreground": brandForeground(brand.primary) }} className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <header className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
             <Link href="/" className="text-2xl font-black tracking-tight">
-              Roost
+              {brand.name}
             </Link>
             <nav className="flex items-center gap-5 text-sm font-medium text-slate-600">
               <Link href="/search" className="hover:text-slate-950">
@@ -39,7 +43,7 @@ export default async function RootLayout({ children }) {
                   </Link>
                   <Link
                     href="/new-listing"
-                    className="rounded-full bg-slate-950 px-4 py-2 text-white hover:bg-slate-800"
+                    className="rounded-full brand-button px-4 py-2"
                   >
                     Host a stay
                   </Link>
@@ -63,7 +67,7 @@ export default async function RootLayout({ children }) {
                   </Link>
                   <Link
                     href="/register"
-                    className="rounded-full bg-slate-950 px-4 py-2 text-white hover:bg-slate-800"
+                    className="rounded-full brand-button px-4 py-2"
                   >
                     Create account
                   </Link>
@@ -75,7 +79,7 @@ export default async function RootLayout({ children }) {
         <main>{children}</main>
         <footer className="mt-16 border-t border-slate-200 bg-white">
           <div className="mx-auto max-w-7xl px-6 py-8 text-sm text-slate-500">
-            Roost · A simpler place to discover and host memorable stays.
+            {brand.name}{brand.tagline ? ` · ${brand.tagline}` : ""}
           </div>
         </footer>
       </body>

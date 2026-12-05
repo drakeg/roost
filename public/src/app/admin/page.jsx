@@ -43,8 +43,9 @@ export default async function AdminPage() {
     <section className="mx-auto max-w-7xl px-6 py-10">
       <p className="text-sm font-semibold text-sky-700">Administration</p>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-4xl font-bold tracking-tight">Roost admin</h1>
+        <h1 className="text-4xl font-bold tracking-tight">Administration dashboard</h1>
         <div className="flex flex-wrap gap-2">
+          <Link href="/admin/branding" className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">Branding &amp; appearance</Link>
           <Link
             href="/admin/audit"
             className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-sky-400 hover:text-sky-700"

@@ -12,3 +12,9 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.brand-button {
+  background-color: var(--brand-primary, #0f172a);
+  color: var(--brand-foreground, #ffffff);
+}
+.brand-button:hover { opacity: 0.9; }
