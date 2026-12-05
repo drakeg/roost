@@ -59,6 +59,9 @@ Roost uses one-week delivery sprints, but execution continues across Sprint boun
 
 ### Ready next
 
+- [ ] White-label foundation: persistent admin-controlled business name, logo, favicon, accessible color tokens and shared metadata.
+- [ ] Apply branding to authentication, guest/host/admin navigation, transactional email and applicable reports; document custom domains, attribution and component licensing; verify with an alternate-brand deployment.
+
 - [ ] Expand automated coverage for listing uploads and remaining host/admin workflows
 - [x] Complete current host multi-listing workflow slice for small operators
   - per-property reservation filtering and listing shortcuts implemented
