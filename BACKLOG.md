@@ -65,6 +65,12 @@ This is Roost's root backlog and source of truth for delivery priority. Detailed
 - Installation-wide database-backed business name, tagline and primary color, admin editor and shared shell — implemented; CI pending.
 - Next: logo/favicon uploads, remaining page copy, email branding, reporting and alternate-brand end-to-end tests.
 
+## Brand asset delivery
+
+- Business name, tagline, primary color and shared shell — merged #77.
+- Database-backed PNG logo/favicon upload, preview, removal and shared rendering — in review.
+- Next: replace remaining hardcoded product identity in page copy and email; verify alternate-brand deployment.
+
 ## Current reliability work
 
 - Reservation transition concurrency guard and regression tests — merged #74.
