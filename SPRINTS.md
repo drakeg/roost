@@ -62,6 +62,12 @@ Roost uses one-week delivery sprints, but execution continues across Sprint boun
 - [ ] Persistent business name, tagline and primary color; admin editor, shared navigation and metadata — implementation in review.
 - [ ] Logo and favicon assets, full page/email branding, alternate-brand smoke checks.
 
+### Brand asset delivery
+
+- [x] Persistent installation branding foundation — merged #77.
+- [ ] Logo and favicon upload/removal and public rendering — implementation in review.
+- [ ] Alternate-brand end-to-end acceptance test, remaining copy and email branding.
+
 ### Ready next
 
 - [ ] White-label foundation: persistent admin-controlled business name, logo, favicon, accessible color tokens and shared metadata.
