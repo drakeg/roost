@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
   const brand = await getBrand();
-  return { title: brand.name, description: brand.tagline };
+  return { title: brand.name, description: brand.tagline, ...(brand.faviconVersion ? { icons: { icon: `/brand-image/favicon?v=${brand.faviconVersion}` } } : {}) };
 }
 
 export default async function RootLayout({ children }) {
@@ -20,7 +20,8 @@ export default async function RootLayout({ children }) {
       <body style={{ "--brand-primary": brand.primary, "--brand-foreground": brandForeground(brand.primary) }} className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <header className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
-            <Link href="/" className="text-2xl font-black tracking-tight">
+            <Link href="/" className="flex items-center gap-3 text-2xl font-black tracking-tight">
+              {brand.logoVersion && <img src={`/brand-image/logo?v=${brand.logoVersion}`} alt="" className="h-10 max-w-32 object-contain" />}
               {brand.name}
             </Link>
             <nav className="flex items-center gap-5 text-sm font-medium text-slate-600">

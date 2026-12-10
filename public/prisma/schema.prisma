@@ -259,5 +259,9 @@ model BrandSettings {
   name String
   tagline String
   primary String
+  logo Bytes?
+  logoVersion String?
+  favicon Bytes?
+  faviconVersion String?
   updatedAt DateTime @updatedAt
 }
