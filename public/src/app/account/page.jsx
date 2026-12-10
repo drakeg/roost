@@ -82,7 +82,7 @@ export default async function AccountPage({ searchParams }) {
         <form action={updateProfile} className="space-y-5 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
           <div>
             <h2 className="text-xl font-bold">Profile</h2>
-            <p className="mt-1 text-sm text-slate-500">Update the name shown around Roost.</p>
+            <p className="mt-1 text-sm text-slate-500">Update the name shown on this site.</p>
           </div>
           <label className="block">
             <span className="mb-2 block text-sm font-semibold">Email address</span>
@@ -126,7 +126,7 @@ export default async function AccountPage({ searchParams }) {
             </label>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button className="rounded-xl bg-slate-950 px-5 py-3 font-semibold text-white">
+            <button className="rounded-xl brand-button px-5 py-3 font-semibold">
               Save profile
             </button>
             {user.email && !user.emailVerifiedAt ? (
@@ -147,7 +147,7 @@ export default async function AccountPage({ searchParams }) {
               <h2 className="text-xl font-bold">Active sessions</h2>
               <p className="mt-1 text-sm text-slate-500">
                 Review signed-in devices and revoke access you no longer recognize.
-                Roost keeps up to {MAX_ACTIVE_SESSIONS} active sessions per account
+                This site keeps up to {MAX_ACTIVE_SESSIONS} active sessions per account
                 and removes the oldest when that limit is exceeded.
               </p>
             </div>
