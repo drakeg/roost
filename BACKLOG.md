@@ -11,7 +11,7 @@ This is Roost's root backlog and source of truth for delivery priority. Detailed
 | P1 | Structured observability | Speeds diagnosis while protecting credentials/tokens | Initial secure logging merged — PR #56 |
 | P1 | Moderation audit history | Improves accountability for admin actions | Completed — PR #58 |
 | P1 | SMB host pilot package | Creates the shortest path to real demand/willingness-to-pay feedback | Pilot-ready baseline complete — CI image smoke + LAN smoke verified |
-| P1 | Customer-controlled white-label branding | Lets operators sell and present a cohesive direct-booking experience under their own identity | Ready — branding settings and shared theme first |
+| P1 | Customer-controlled white-label branding | Lets operators sell and present a cohesive direct-booking experience under their own identity | In progress — settings and images merged; customer communications in review |
 | P1 | Select an explicit open-source license | Clarifies reuse/contribution rights and enables an accurate license badge | Blocked — maintainer decision |
 | P2 | Account security hardening | Adds optional MFA/recovery/rate-limit/security-event improvements | In progress — login protection + bounded session retention |
 | P2 | Host multi-listing workflow polish | Reduces repetitive work for small property managers | Current slice complete — property reservation/calendar filters + listing search/status filters |
@@ -62,14 +62,15 @@ This is Roost's root backlog and source of truth for delivery priority. Detailed
 
 ## White-label implementation
 
-- Installation-wide database-backed business name, tagline and primary color, admin editor and shared shell — implemented; CI pending.
+- Installation-wide database-backed business name, tagline and primary color, admin editor and shared shell — merged #77.
 - Next: logo/favicon uploads, remaining page copy, email branding, reporting and alternate-brand end-to-end tests.
 
 ## Brand asset delivery
 
 - Business name, tagline, primary color and shared shell — merged #77.
-- Database-backed PNG logo/favicon upload, preview, removal and shared rendering — in review.
-- Next: replace remaining hardcoded product identity in page copy and email; verify alternate-brand deployment.
+- Database-backed PNG logo/favicon upload, preview, removal and shared rendering — merged #78.
+- Customer-branded transactional email and authentication/account controls — in review.
+- Next: remaining application theme, sender configuration, reports and alternate-brand deployment verification.
 
 ## Current reliability work
 
