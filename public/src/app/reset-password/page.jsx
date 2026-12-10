@@ -48,7 +48,7 @@ export default async function ResetPasswordPage({ searchParams }) {
           placeholder="New password (10+ characters)"
           className="w-full rounded-xl border px-4 py-3"
         />
-        <button className="w-full rounded-xl bg-slate-950 px-5 py-3 font-semibold text-white">
+        <button className="w-full rounded-xl brand-button px-5 py-3 font-semibold">
           Reset password
         </button>
       </form>
