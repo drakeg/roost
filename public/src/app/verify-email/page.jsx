@@ -28,7 +28,7 @@ export default async function VerifyEmailPage({ searchParams }) {
 
       <form action={verifyEmailToken} className="mt-8 rounded-3xl bg-white p-7 shadow-sm">
         <input type="hidden" name="token" value={token} />
-        <button className="w-full rounded-xl bg-slate-950 px-5 py-3 font-semibold text-white">
+        <button className="w-full rounded-xl brand-button px-5 py-3 font-semibold">
           Verify email address
         </button>
       </form>
