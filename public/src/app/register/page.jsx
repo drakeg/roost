@@ -15,7 +15,7 @@ export default async function RegisterPage({ searchParams }) {
           <input name="lastName" placeholder="Last name" className="w-full rounded-xl border px-4 py-3" />
         </div>
         <input name="password" type="password" required minLength={10} placeholder="Password (10+ characters)" className="w-full rounded-xl border px-4 py-3" />
-        <button className="w-full rounded-xl bg-slate-950 px-5 py-3 font-semibold text-white">Create account</button>
+        <button className="w-full rounded-xl brand-button px-5 py-3 font-semibold">Create account</button>
       </form>
       <p className="mt-5 text-sm text-slate-600">Already have an account? <Link href="/login" className="font-semibold text-sky-700">Sign in</Link></p>
     </section>
