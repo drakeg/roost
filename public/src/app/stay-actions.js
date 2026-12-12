@@ -177,7 +177,7 @@ export async function createTrip(formData) {
   await notifyReservationUser({
     tripId: bookedTripId,
     userId: listing.ownerId,
-    subject: "New Roost reservation request",
+    subject: "New reservation request",
     message: "A guest submitted a reservation request for one of your listings.",
   });
 
@@ -208,7 +208,7 @@ export async function cancelTrip(formData) {
     await notifyReservationUser({
       tripId: cancelledTrip.id,
       userId: cancelledTrip.listing.ownerId,
-      subject: "A Roost reservation was cancelled",
+      subject: "A reservation was cancelled",
       message: "The guest cancelled this reservation.",
     });
   }

@@ -65,8 +65,13 @@ Roost uses one-week delivery sprints, but execution continues across Sprint boun
 ### Brand asset delivery
 
 - [x] Persistent installation branding foundation — merged #77.
-- [ ] Logo and favicon upload/removal and public rendering — implementation in review.
+- [x] Logo and favicon upload/removal and public rendering — merged #78.
 - [ ] Alternate-brand end-to-end acceptance test, remaining copy and email branding.
+
+### Customer communications
+
+- [ ] Customer-branded email templates and authentication/account primary buttons — implementation in review.
+- [ ] Verify mail delivery with alternate brand; configure sender identity and reply-to in admin; finish remaining theme and report surfaces.
 
 ### Ready next
 

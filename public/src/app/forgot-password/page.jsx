@@ -8,7 +8,7 @@ export default async function ForgotPasswordPage({ searchParams }) {
     <section className="mx-auto max-w-md px-6 py-14">
       <h1 className="text-4xl font-bold">Reset your password</h1>
       <p className="mt-3 text-slate-500">
-        Enter the email address on your Roost account.
+        Enter the email address on your account.
       </p>
 
       {params?.sent ? (
@@ -34,7 +34,7 @@ export default async function ForgotPasswordPage({ searchParams }) {
           placeholder="Email address"
           className="w-full rounded-xl border px-4 py-3"
         />
-        <button className="w-full rounded-xl bg-slate-950 px-5 py-3 font-semibold text-white">
+        <button className="w-full rounded-xl brand-button px-5 py-3 font-semibold">
           Send reset link
         </button>
       </form>

@@ -47,7 +47,7 @@ export async function sendReservationMessage(formData) {
     await notifyReservationUser({
       tripId,
       userId: recipientUserId,
-      subject: "New message about your Roost reservation",
+      subject: "New message about your reservation",
       message: "You have a new message in a reservation conversation.",
     });
   }

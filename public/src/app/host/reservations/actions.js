@@ -30,8 +30,8 @@ async function updateHostedReservation(tripId, status) {
       tripId: updatedTrip.id,
       userId: updatedTrip.userId,
       subject: confirmed
-        ? "Your Roost reservation was confirmed"
-        : "Your Roost reservation was declined",
+        ? "Your reservation was confirmed"
+        : "Your reservation was declined",
       message: confirmed
         ? "Your host confirmed your reservation request."
         : "Your host declined your reservation request.",
@@ -78,7 +78,7 @@ export async function cancelHostedReservation(formData) {
     await notifyReservationUser({
       tripId: cancelledTrip.id,
       userId: cancelledTrip.userId,
-      subject: "Your Roost reservation was cancelled",
+      subject: "Your reservation was cancelled",
       message: "Your host cancelled this reservation.",
     });
   }
