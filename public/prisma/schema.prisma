@@ -265,3 +265,11 @@ model BrandSettings {
   faviconVersion String?
   updatedAt DateTime @updatedAt
 }
+
+model MailIdentity {
+  id String @id
+  senderName String @default("")
+  senderAddress String @default("")
+  replyTo String @default("")
+  updatedAt DateTime @updatedAt
+}
