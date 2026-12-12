@@ -73,6 +73,12 @@ Roost uses one-week delivery sprints, but execution continues across Sprint boun
 - [ ] Customer-branded email templates and authentication/account primary buttons — implementation in review.
 - [ ] Verify mail delivery with alternate brand; configure sender identity and reply-to in admin; finish remaining theme and report surfaces.
 
+### Email configuration
+
+- [x] Branded transactional content — merged #79.
+- [ ] Persistent admin email identity and legacy SMTP fallback — in review.
+- [ ] Secure SMTP credential storage and test delivery validation.
+
 ### Ready next
 
 - [ ] White-label foundation: persistent admin-controlled business name, logo, favicon, accessible color tokens and shared metadata.
