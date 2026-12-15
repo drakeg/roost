@@ -78,6 +78,12 @@ This is Roost's root backlog and source of truth for delivery priority. Detailed
 - Admin-managed sender name, address and reply-to — in review.
 - Next: secure database-backed SMTP transport configuration and explicit-recipient test delivery; retain legacy deployment fallback.
 
+## SMTP transport
+
+- Customer email identity — merged #80.
+- Admin SMTP transport override, AES-256-GCM encryption, mandatory TLS and legacy fallback — in review.
+- Next: explicit-recipient test email, connection verification and network egress restrictions for hosted installations.
+
 ## Current reliability work
 
 - Reservation transition concurrency guard and regression tests — merged #74.
