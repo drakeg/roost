@@ -273,3 +273,13 @@ model MailIdentity {
   replyTo String @default("")
   updatedAt DateTime @updatedAt
 }
+
+model SmtpTransport {
+  id String @id
+  host String
+  port Int
+  mode String
+  username String
+  passwordCipher String?
+  updatedAt DateTime @updatedAt
+}
