@@ -45,6 +45,7 @@ export default async function AdminPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-4xl font-bold tracking-tight">Administration dashboard</h1>
         <div className="flex flex-wrap gap-2">
+          <Link href="/admin/email" className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">Email identity</Link>
           <Link href="/admin/branding" className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">Branding &amp; appearance</Link>
           <Link
             href="/admin/audit"

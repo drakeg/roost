@@ -72,6 +72,12 @@ This is Roost's root backlog and source of truth for delivery priority. Detailed
 - Customer-branded transactional email and authentication/account controls — in review.
 - Next: remaining application theme, sender configuration, reports and alternate-brand deployment verification.
 
+## Email configuration
+
+- Customer-branded transactional content — merged #79.
+- Admin-managed sender name, address and reply-to — in review.
+- Next: secure database-backed SMTP transport configuration and explicit-recipient test delivery; retain legacy deployment fallback.
+
 ## Current reliability work
 
 - Reservation transition concurrency guard and regression tests — merged #74.

@@ -1,13 +1,15 @@
 import nodemailer from "nodemailer";
+import { prisma } from "@/lib/prisma";
+import { mailEnvelope } from "@/lib/mail-identity";
 import { getBrand } from "@/lib/branding";
 import { passwordResetContent, verificationContent, reservationContent } from "@/lib/branded-mail-content";
 import { logger } from "@/lib/logger";
 
-function smtpConfigured() {
+function smtpConfigured(from) {
   return Boolean(
     process.env.SMTP_HOST &&
     process.env.SMTP_PORT &&
-    process.env.SMTP_FROM
+    from
   );
 }
 
@@ -27,7 +29,12 @@ function createTransporter() {
 }
 
 async function sendTextEmail({ to, subject, text, developmentEvent }) {
-  if (!smtpConfigured()) {
+  const [identity, brand] = await Promise.all([
+    prisma.mailIdentity.findUnique({ where: { id: "installation" } }),
+    getBrand(),
+  ]);
+  const envelope = mailEnvelope(identity, brand.name, process.env.SMTP_FROM);
+  if (!smtpConfigured(envelope.from)) {
     if (process.env.NODE_ENV === "production") {
       throw new Error("SMTP is not configured.");
     }
@@ -40,7 +47,7 @@ async function sendTextEmail({ to, subject, text, developmentEvent }) {
   }
 
   await createTransporter().sendMail({
-    from: process.env.SMTP_FROM,
+    ...envelope,
     to,
     subject,
     text,
