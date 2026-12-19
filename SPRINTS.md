@@ -79,6 +79,12 @@ Roost uses one-week delivery sprints, but execution continues across Sprint boun
 - [ ] Persistent admin email identity and legacy SMTP fallback — in review.
 - [ ] Secure SMTP credential storage and test delivery validation.
 
+### SMTP transport
+
+- [x] Admin email identity — merged #80.
+- [ ] Encrypted SMTP transport configuration — in review.
+- [ ] Connection verification and explicit-recipient test delivery.
+
 ### Ready next
 
 - [ ] White-label foundation: persistent admin-controlled business name, logo, favicon, accessible color tokens and shared metadata.
